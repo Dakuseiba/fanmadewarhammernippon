@@ -1,0 +1,7 @@
+{
+  "TYPES.Item.wfrp4-nippon-by-dakuseiba.recipe": "Recipe",
+  "TGA.Allies": "Allies",
+  "TGA.Neutrals": "Neutrals",
+  "TGA.Enemies": "Enemies",
+  "TGA.OnlyGMNeutrals": "Only the (unique) GM can change Neutral group advantage."
+}

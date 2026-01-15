@@ -1,0 +1,8 @@
+.recipe-details fieldset { margin: 0.5rem 0; }
+.recipe-details .ingredient-row,
+.recipe-details .result-row { align-items: center; gap: 0.5rem; }
+.recipe-details .ingredient-item,
+.recipe-details .result-item { flex: 1; }
+.recipe-details .ingredient-qty,
+.recipe-details .result-qty { width: 120px; }
+.recipe-details .hint { opacity: 0.7; font-style: italic; }

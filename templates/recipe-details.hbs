@@ -1,0 +1,225 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="{{tab.id}}">
+  <div class="recipe-details">
+    {{!-- ===================== INGREDIENTS ===================== --}}
+    <fieldset class="recipe-ingredients" {{#unless craft.isOwned}}data-drop-zone="ingredients"{{/unless}}>
+      <legend>Składniki</legend>
+
+      {{#if system.ingredients.length}}
+        <ol class="ingredient-list">
+          {{#each system.ingredients as |ing idx|}}
+            <li class="ingredient-row flexrow"
+                {{#unless ../craft.isOwned}}data-drop-zone="ingredient-row"{{/unless}}
+                data-index="{{idx}}"
+                style="align-items:center; gap:0.5rem;">
+
+              <div class="ingredient-item flexrow" style="flex:1; align-items:center; gap:0.5rem;"
+					{{#if ing.item.uuid}}data-open-uuid="{{ing.item.uuid}}"{{/if}}
+					title="PPM: otwórz przedmiot">
+                {{#with (lookup ../resolved.ingredients idx) as |r|}}
+				  {{#if r.hasDoc}}
+					<img src="{{r.img}}" width="50" height="50" style="border:0;">
+					<span class="ingredient-name">{{r.name}}</span>
+				  {{else}}
+					<span class="hint" style="opacity:.75;">Upuść przedmiot na ten wiersz</span>
+				  {{/if}}
+				{{/with}}
+              </div>
+
+              <div class="ingredient-qty" style="width:140px;">
+                <label>Ilość</label>
+                <input type="number"
+                       name="system.ingredients.{{idx}}.quantity"
+                       value="{{ing.quantity}}"
+                       min="1" step="1"
+                       {{#if ../craft.isOwned}}disabled{{/if}}>
+
+                {{!-- kluczowe: utrzymuje referencję przy zmianach innych pól --}}
+                <input type="hidden"
+                       name="system.ingredients.{{idx}}.item.uuid"
+                       value="{{ing.item.uuid}}">
+              </div>
+
+              {{#unless ../craft.isOwned}}
+                <button type="button" data-action="ingredient-delete" data-index="{{idx}}" title="Usuń">
+                  <i class="fas fa-trash"></i>
+                </button>
+              {{/unless}}
+            </li>
+          {{/each}}
+        </ol>
+
+        {{#unless craft.isOwned}}
+          <button type="button" data-action="ingredient-add">
+            <i class="fas fa-plus"></i> Dodaj
+          </button>
+        {{/unless}}
+      {{else}}
+        <div class="hint" style="padding:0.5rem; opacity:.75;">
+          {{#if craft.isOwned}}
+            Brak składników w tej recepturze.
+          {{else}}
+            Przeciągnij przedmiot tutaj, aby dodać składnik.
+          {{/if}}
+        </div>
+      {{/if}}
+    </fieldset>
+
+    {{!-- ===================== RESULT ===================== --}}
+    <fieldset class="recipe-result" {{#unless craft.isOwned}}data-drop-zone="result"{{/unless}}>
+      <legend>Wynik</legend>
+
+      {{!-- kluczowe: utrzymuje referencję przy zmianach innych pól --}}
+      <input type="hidden" name="system.result.item.uuid" value="{{system.result.item.uuid}}">
+
+      <div class="result-row flexrow" style="align-items:center; gap:0.5rem;">
+        <div class="result-item flexrow"
+			 style="flex:1; align-items:center; gap:0.5rem;"
+			 {{#if system.result.item.uuid}}data-open-uuid="{{system.result.item.uuid}}"{{/if}}
+			 title="PPM: otwórz przedmiot">
+			{{#if resolved.result.hasDoc}}
+			  <img src="{{resolved.result.img}}" width="50" height="50" style="border:0;">
+			  <span class="result-name">{{resolved.result.name}}</span>
+			{{else}}
+			  <span class="hint" style="opacity:.75;">
+				{{#if craft.isOwned}}
+				  Brak ustawionego wyniku receptury (ustaw w katalogu Items / Compendium).
+				{{else}}
+				  Przeciągnij przedmiot tutaj, aby ustawić wynik.
+				{{/if}}
+			  </span>
+			{{/if}}
+        </div>
+
+        <div class="result-qty" style="width:140px;">
+          <label>Ilość</label>
+          <input type="number"
+                 name="system.result.quantity"
+                 value="{{system.result.quantity}}"
+                 min="1" step="1"
+                 {{#if craft.isOwned}}disabled{{/if}}>
+        </div>
+
+        {{#unless craft.isOwned}}
+          {{#if system.result.item.document}}
+            <button type="button" class="result-clear" data-action="result-clear" title="Wyczyść wynik">
+              <i class="fas fa-times"></i>
+            </button>
+          {{/if}}
+        {{/unless}}
+      </div>
+    </fieldset>
+
+    {{!-- ===================== TEST ===================== --}}
+    <fieldset class="recipe-test" {{#unless craft.isOwned}}data-drop-zone="result"{{/unless}}>
+      <legend>Test craftingu</legend>
+
+      <div class="flexrow" style="align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+        <div style="flex:1;">
+          <label>Tryb</label>
+          <select name="system.test.mode" {{#if craft.isOwned}}disabled{{/if}}>
+            <option value="normal" {{#if craft.isNormal}}selected{{/if}}>Normal</option>
+            <option value="massive" {{#if craft.isMassive}}selected{{/if}}>Massive</option>
+          </select>
+        </div>
+      </div>
+
+		<div class="flexrow" style="align-items:flex-end; gap:0.5rem;">
+		  <div style="flex:1;">
+			<label>Skill</label>
+
+			<input type="text"
+				   name="system.test.skillName"
+				   value="{{system.test.skillName}}"
+				   list="{{craft.skillDatalistId}}"
+				   placeholder="np. Trade (Cook), Trade (Alchemy)...">
+
+			{{#if craft.skillOptions}}
+			  <datalist id="{{craft.skillDatalistId}}">
+				{{#each craft.skillOptions as |s|}}
+				  <option value="{{s}}"></option>
+				{{/each}}
+			  </datalist>
+			{{/if}}
+		  </div>
+		</div>
+
+        {{#if craft.isNormal}}
+          <div style="width:160px;">
+            <label>Modyfikator</label>
+            <input type="number" name="system.test.modifier" value="{{system.test.modifier}}" step="1" {{#if craft.isOwned}}disabled{{/if}}>
+          </div>
+			<div style="width:180px;">
+			  <label>Wymagane SL (Extended)</label>
+			  <input type="number"
+					 name="system.test.normalGoalSL"
+					 value="{{system.test.normalGoalSL}}"
+					 min="1"
+					 step="1" {{#if craft.isOwned}}disabled{{/if}}>
+			</div>
+        {{/if}}
+
+        {{#if craft.isMassive}}
+          <div style="width:220px;">
+            <label>Szansa na stworzenie (%)</label>
+            <input type="number"
+                   name="system.test.massiveChance"
+                   value="{{system.test.massiveChance}}"
+                   min="0"
+                   max="100"
+                   step="1" {{#if craft.isOwned}}disabled{{/if}}>
+          </div>
+        {{/if}}
+      </div>
+
+      <div style="margin-top:0.5rem;">
+        {{#if craft.skillTarget}}
+          <div><b>Test skilla:</b> {{craft.skillTarget}}%</div>
+
+          {{#if craft.isNormal}}
+            <div><b>Szansa (Normal):</b> {{craft.normalChance}}%</div>
+			  <div style="margin-top:0.25rem;">
+				<b>Postęp Extended:</b> {{craft.normalProgressSL}} / {{craft.normalGoalSL}} SL
+			  </div>
+          {{/if}}
+
+          {{#if craft.isMassive}}
+            <div><b>Dex Bonus (max ilość):</b> {{craft.massiveMax}}</div>
+            <div><b>Szansa tworzenia (bazowa):</b> {{craft.massiveChance}}%</div>
+            <div class="hint" style="opacity:.75;">Po teście skilla SL zmienia tę szansę o ±5% za każdy SL.</div>
+          {{/if}}
+        {{else}}
+          <span class="hint" style="opacity:.75;">Wpisz nazwę skilla istniejącego na postaci (możesz użyć podpowiedzi).</span>
+        {{/if}}
+      </div>
+
+      {{!-- ===================== CRAFT BUTTON (tylko na aktorze) ===================== --}}
+      {{#if craft.showButton}}
+        <div style="margin-top:0.75rem;">
+          <button type="button" data-action="craft" {{#unless craft.canCraft}}disabled{{/unless}}>
+            Craft
+          </button>
+
+          {{#unless craft.canCraft}}
+            {{#if craft.missing.length}}
+              <div class="hint" style="margin-top:0.25rem; opacity:.75;">
+                Brakuje składników:
+                {{#each craft.missing as |m|}}
+                  <div>• {{m.name}} (potrzeba {{m.need}}{{#if m.have}}, masz {{m.have}}{{/if}})</div>
+                {{/each}}
+              </div>
+            {{/if}}
+
+            {{#if craft.isMassive}}
+              {{#if (lt craft.massiveMax 1)}}
+                <div class="hint" style="margin-top:0.25rem; opacity:.75;">
+                  Massive wymaga Dex Bonus ≥ 1.
+                </div>
+              {{/if}}
+            {{/if}}
+          {{/unless}}
+        </div>
+      {{/if}}
+    </fieldset>
+
+  </div>
+</section>

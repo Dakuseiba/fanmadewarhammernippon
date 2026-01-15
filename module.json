@@ -1,0 +1,148 @@
+{
+  "id": "wfrp4-nippon-by-dakuseiba",
+  "title": "[WFRP4] Nippon-by-dakuseiba",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "socket":true,
+  "description": "Fan-made Module constain items, careers, races, subraces about nippon",
+  "authors": [
+    {
+      "name": "Dakuseiba",
+      "email": "kozlowski.robert6.4@wp.pl",
+      "discord": "Dakuseiba"
+    }
+  ],
+  "packs": [
+    {
+      "name": "items",
+      "label": "Items",
+      "path": "packs/items",
+      "type": "Item",
+      "system": "wfrp4e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "./modules/wfrp4-nippon-by-dakuseiba/assets/banners/items_banner.png"
+    },
+	{
+      "name": "privateItems",
+      "label": "PrivateItems",
+      "path": "packs/privateItems",
+      "type": "Item",
+      "system": "wfrp4e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "./modules/wfrp4-nippon-by-dakuseiba/assets/banners/items_banner.png"
+    },
+    {
+      "name": "races",
+      "label": "Races",
+      "path": "packs/races",
+      "type": "Item",
+      "system": "wfrp4e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "./modules/wfrp4-nippon-by-dakuseiba/assets/banners/races_banner.png"
+    },
+    {
+      "name": "tables",
+      "label": "Tables",
+      "path": "packs/tables",
+      "type": "RollTable",
+      "system": "wfrp4e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "banner": "./modules/wfrp4-nippon-by-dakuseiba/assets/banners/tables_banner.png"
+    },
+    {
+      "name": "journals",
+      "label": "Journals",
+      "path": "packs/journals",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "system": "wfrp4e",
+      "banner": "./modules/wfrp4-nippon-by-dakuseiba/assets/banners/journals_banner.png"
+    },
+    {
+      "name": "actors",
+      "label": "Actors",
+      "path": "packs/actors",
+      "type": "Actor",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "system": "wfrp4e",
+      "banner": "./modules/wfrp4-nippon-by-dakuseiba/assets/banners/actors_banner.png"
+    },
+    {
+      "name": "macros",
+      "label": "Macros",
+      "type": "Macro",
+      "path": "packs/macros",
+      "system": "wfrp4e",
+      "banner": "./modules/wfrp4-nippon-by-dakuseiba/assets/banners/macros_banner.png"
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Nippon Package",
+      "sorting": "m",
+      "color": "#333333",
+      "packs": [
+	    "actors",
+        "items",
+		"privateItems",
+        "races",
+        "tables",
+        "journals",
+        "macros"
+      ],
+      "folders": []
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "wfrp4e",
+        "type": "system",
+        "manifest": "https://github.com/moo-man/WFRP4e-FoundryVTT/releases/latest/download/system.json",
+        "compatibility": {}
+      }
+    ]
+  },
+  "scripts": [
+    "nippon.js",
+	"remote-test.js",
+	"recipe.js"
+  ],
+  "esmodules":["tri-group-advantage.js"],
+  "documentTypes": {
+    "Item": {
+      "recipe": {}
+    }
+  },
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "styles":[
+   "styles/recipe.css"
+  ]
+}
